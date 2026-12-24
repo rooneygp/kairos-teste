@@ -1,4 +1,4 @@
-const C="cortex-0.2.0-12ac02a9",L=["./","manifest.json","icone-180.png","icone-192.png","icone-512.png"];
+const C="cortex-0.2.1-f1158f82",L=["./","manifest.json","icone-180.png","icone-192.png","icone-512.png"];
 addEventListener("install",e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(L)))});
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith("cortex-")).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;
