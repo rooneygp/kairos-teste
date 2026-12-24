@@ -1,0 +1,36 @@
+name: Link por 4 horas
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: link
+  cancel-in-progress: true
+jobs:
+  liga:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - uses: actions/deploy-pages@v5
+  espera:
+    needs: liga
+    runs-on: ubuntu-latest
+    timeout-minutes: 260
+    steps:
+      - run: sleep 14400
+  vence:
+    needs: espera
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: vencido
+      - uses: actions/deploy-pages@v5
